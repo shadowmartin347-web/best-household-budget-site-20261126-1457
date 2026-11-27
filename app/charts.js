@@ -15,7 +15,8 @@ export function donutChart(slices, total) {
   let html = svgOpen(size, size, 'Spending by category, donut chart');
   let acc = 0;
   for (const s of slices) {
-    const frac = total > 0 ? s.value / total : 0;
+    const value = s.value ?? s.spent;
+    const frac = total > 0 ? value / total : 0;
     if (frac <= 0) continue;
     const a0 = acc * Math.PI * 2 - Math.PI / 2;
     const a1 = (acc + frac) * Math.PI * 2 - Math.PI / 2;
@@ -33,11 +34,11 @@ export function donutChart(slices, total) {
       ' A ' + r + ' ' + r + ' 0 ' + large + ' 1 ' + x1.toFixed(1) + ' ' + y1.toFixed(1) +
       ' L ' + xi1.toFixed(1) + ' ' + yi1.toFixed(1) +
       ' A ' + inner + ' ' + inner + ' 0 ' + large + ' 0 ' + xi0.toFixed(1) + ' ' + yi0.toFixed(1) +
-      ' Z" fill="' + s.color + '"><title>' + s.label + ': $' + Math.round(s.value).toLocaleString('en-US') + '</title></path>';
+      ' Z" fill="' + s.color + '"><title>' + s.label + ': $' + Math.round(value).toLocaleString('en-US') + '</title></path>';
   }
   html += '<text class="donut-center" x="' + cx + '" y="' + (cy - 6) + '" text-anchor="middle" font-size="24" font-weight="bold" fill="#1c1917">$' +
     Math.round(total).toLocaleString('en-US') + '</text>';
-  html += '<text x="' + cx + '" y="' + (cy + 16) + '" text-anchor="middle" font-size="12" fill="#78716c">spent in November</text>';
+  html += '<text x="' + cx + '" y="' + (cy + 16) + '" text-anchor="middle" font-size="11" fill="#78716c">spent in Nov</text>';
   html += '</svg>';
   return html;
 }
